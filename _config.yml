@@ -8,7 +8,7 @@ baseurl: ""
 # Edit these
 links:
   github: https://github.com/Dusherak
-  linkedin: https://www.linkedin.com/in/CHANGE-ME
+  linkedin: https://www.linkedin.com/in/roman-vlasov-999i/
   email: CHANGE-ME@example.com
 
 permalink: /:year/:month/:title/
