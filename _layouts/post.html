@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% assign n = 0 %}{% for p in site.posts reversed %}{% assign n = n | plus: 1 %}{% if p.url == page.url %}{% assign entry = n %}{% endif %}{% endfor %}
+<article class="post">
+  <p class="meta">
+    <span>No. {{ entry | prepend: '00' | slice: -3, 3 }}</span>
+    <span>{{ page.date | date: "%d %b %Y" }}</span>
+    {% if page.category %}<span class="tag tag-{{ page.category }}">{{ page.category }}</span>{% endif %}
+  </p>
+  <h1>{{ page.title }}</h1>
+  {% if page.summary %}<p class="lede">{{ page.summary }}</p>{% endif %}
+  <div class="body">
+    {{ content }}
+  </div>
+  <p class="back"><a href="{{ '/' | relative_url }}">← back to the ledger</a></p>
+</article>

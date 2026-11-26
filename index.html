@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<section class="intro">
+  <p>I'm Roman. I study accounting &amp; finance and build things on the side.
+  This is a public ledger of both: deal breakdowns, market notes, and logs of whatever I'm building.
+  Nothing here is finished. That's the point.</p>
+</section>
+
+<section class="ledger" aria-label="Entries">
+  <div class="row head">
+    <span>No.</span><span>Date</span><span>Entry</span><span class="r">Type</span>
+  </div>
+  {% assign total = site.posts.size %}
+  {% for post in site.posts %}
+  {% assign num = total | minus: forloop.index0 %}
+  <a class="row" href="{{ post.url | relative_url }}">
+    <span class="num">{{ num | prepend: '00' | slice: -3, 3 }}</span>
+    <span class="date">{{ post.date | date: "%d.%m.%y" }}</span>
+    <span class="title">{{ post.title }}</span>
+    <span class="r"><span class="tag tag-{{ post.category | default: 'log' }}">{{ post.category | default: 'log' }}</span></span>
+  </a>
+  {% endfor %}
+  <div class="row total">
+    <span></span><span></span><span>Balance c/f</span><span class="r num">{{ total }}</span>
+  </div>
+</section>

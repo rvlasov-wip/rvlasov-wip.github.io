@@ -1,0 +1,21 @@
+title: Roman Vlasov — work in progress
+short_title: rvlasov/wip
+description: Notes on finance, deals, and things I build. Balance carried forward.
+author: Roman Vlasov
+url: "https://rvlasov-wip.github.io"
+baseurl: ""
+
+# Edit these
+links:
+  github: https://github.com/Dusherak
+  linkedin: https://www.linkedin.com/in/CHANGE-ME
+  email: CHANGE-ME@example.com
+
+permalink: /:year/:month/:title/
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
