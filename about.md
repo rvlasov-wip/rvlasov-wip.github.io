@@ -17,7 +17,7 @@ I am aiming for a job on which I can learn as much as I can put in effort, and I
 - **finance:** deal breakdowns and market notes: structure, valuation, and what I'd question
 - **build:** logs of things I make: what broke, what I learned, links to the code
 - **log:** monthly notes on what I'm working towards
--**archive:** I will keep an archive of all my projects here, with all their versions, so show clear development
+- **archive:** I will keep an archive of all my projects here, with all their versions, so show clear development
 
 Views are my own, not investment advice, and not those of any employer.
 
