@@ -9,7 +9,8 @@ summary: Why this exists, and what I'm committing to.
 
 Every ledger starts with an opening balance. This is mine.
 
-I'm starting this site for two reasons. First, to make myself keep up with markets properly: not skim headlines, but pick one deal at a time and work out why it happened. Second, to keep a record of the things I build, so the progress is visible, including to me.
+This blog is a big commitment from me for two reasons. First of all, I want to keep myself accountable and get more involved in the financial markets, not just skim headlines. This includes taking deals apart and understanding why they happened. Second, to keep a record of the things I build, so the progress is visible, including to me.
+
 
 **The commitment:** one entry every two weeks. Deal breakdowns, build logs, and a short monthly note on where things stand.
 
