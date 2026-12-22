@@ -1,0 +1,44 @@
+{% comment %}
+Use in any post, with your deal's numbers (millions; anything left out uses the example):
+{% raw %}{% include merger-maths.html acquirer="Big plc" target="Small plc" a_price=40 a_shares=100 a_income=200 t_price=25 t_shares=50 t_income=100 premium=30 stock=50 %}{% endraw %}
+{% endcomment %}
+<form class="merger" aria-label="Merger maths calculator">
+  <div class="mm-in">
+    <fieldset><legend>{{ include.acquirer | default: "Acquirer" | escape }}</legend>
+      <label>Share price <input type="number" name="aPrice" min="0.0001" step="any" required value="{{ include.a_price | default: 40 }}"></label>
+      <label>Shares, m <input type="number" name="aShares" min="0.0001" step="any" required value="{{ include.a_shares | default: 100 }}"></label>
+      <label>Net income, m <input type="number" name="aIncome" step="any" required value="{{ include.a_income | default: 200 }}"></label>
+    </fieldset>
+    <fieldset><legend>{{ include.target | default: "Target" | escape }}</legend>
+      <label>Share price <input type="number" name="tPrice" min="0.0001" step="any" required value="{{ include.t_price | default: 25 }}"></label>
+      <label>Shares, m <input type="number" name="tShares" min="0.0001" step="any" required value="{{ include.t_shares | default: 50 }}"></label>
+      <label>Net income, m <input type="number" name="tIncome" step="any" required value="{{ include.t_income | default: 100 }}"></label>
+    </fieldset>
+    <fieldset><legend>Costs</legend>
+      <label>Tax, % <input type="number" name="tax" min="0" max="99" step="any" required value="{{ include.tax | default: 25 }}"></label>
+      <label>Cost of cash/debt, % <input type="number" name="rate" min="0" step="any" required value="{{ include.rate | default: 6 }}"></label>
+      <label>New amortisation, m <input type="number" name="amort" min="0" step="any" required value="{{ include.amort | default: 0 }}"></label>
+    </fieldset>
+  </div>
+  <div class="mm-sliders">
+    <label><span>Premium <output></output></span><input type="range" name="premium" min="0" max="100" step="1" data-unit="%" value="{{ include.premium | default: 30 }}"></label>
+    <label><span>Paid in stock <output></output></span><input type="range" name="stock" min="0" max="100" step="5" data-unit="%" value="{{ include.stock | default: 50 }}"></label>
+    <label><span>Pre-tax synergies <output></output></span><input type="range" name="synergies" min="0" max="{{ include.max_synergies | default: 200 }}" step="1" data-unit="m" value="{{ include.synergies | default: 0 }}"></label>
+  </div>
+  <p data-out="error" role="alert" hidden>Fill in every box. Prices and share counts must be above zero.</p>
+  <div data-out="results">
+    <p class="mm-head" aria-live="polite"><b data-out="headline"></b> <span data-out="word"></span></p>
+    <dl>
+      <div><dt>EPS before → after</dt><dd data-out="eps"></dd></div>
+      <div><dt>P/E: acquirer / price paid</dt><dd data-out="pe"></dd></div>
+      <div><dt>Offer value</dt><dd data-out="offer"></dd></div>
+      <div><dt>Target holders own</dt><dd data-out="owns"></dd></div>
+      <div><dt>Synergies to break even</dt><dd data-out="even"></dd></div>
+    </dl>
+    <div class="mm-scroll" tabindex="0" role="region" aria-label="Change in EPS by premium and share of stock">
+      <table><caption>Change in EPS, by premium (across) and share paid in stock (down)</caption><tbody data-out="grid"></tbody></table>
+    </div>
+  </div>
+  <noscript>This calculator needs JavaScript.</noscript>
+</form>
+<script src="{{ '/assets/merger-maths.js' | relative_url }}" defer></script>
