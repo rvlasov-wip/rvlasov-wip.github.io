@@ -9,7 +9,7 @@ baseurl: ""
 links:
   github: https://github.com/Dusherak
   linkedin: https://www.linkedin.com/in/roman-vlasov-999i/
-  email: CHANGE-ME@example.com
+  email: vlasovroman50@gmail.com
 
 permalink: /:year/:month/:title/
 markdown: kramdown
